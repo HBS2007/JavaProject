@@ -1,10 +1,10 @@
 package calculator;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.text.DecimalFormat;
-import javax.swing.*;
 
 /**
  * CalculatorUI: Java Swing GUI for the Scientific Calculator.
@@ -244,9 +244,29 @@ public class CalculatorUI extends JFrame {
         });
         matrixBtn.addActionListener(e -> new MatrixDialog(this));
 
+        // Calculus button
+        JButton calculusBtn = new JButton("Calculus");
+        calculusBtn.setFont(new Font("SansSerif", Font.BOLD, 11));
+        calculusBtn.setBackground(new Color(50, 150, 120));
+        calculusBtn.setForeground(TEXT_PRIMARY);
+        calculusBtn.setFocusPainted(false);
+        calculusBtn.setBorderPainted(false);
+        calculusBtn.setOpaque(true);
+        calculusBtn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        calculusBtn.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(BORDER_COLOR, 1),
+            BorderFactory.createEmptyBorder(4, 14, 4, 14)
+        ));
+        calculusBtn.addMouseListener(new MouseAdapter() {
+            @Override public void mouseEntered(MouseEvent e) { calculusBtn.setBackground(new Color(70, 190, 150)); }
+            @Override public void mouseExited(MouseEvent e)  { calculusBtn.setBackground(new Color(50, 150, 120)); }
+        });
+        calculusBtn.addActionListener(e -> new CalculusDialog(this));
+
         row.add(degRadBtn);
         row.add(invBtn);
         row.add(matrixBtn);
+        row.add(calculusBtn);
         return row;
     }
 
